@@ -559,7 +559,7 @@ window.togglePAPhase=function(el){const items=el.closest('.phase-accordion').que
 // Auto-open first phase
 if(window.innerWidth>768){const paFirstPhase=document.querySelector('.pa-ads-landing .phase-item');if(paFirstPhase)paFirstPhase.classList.add('active');}
 window.closePAAdsBookingModal=closePAAdsBookingModal;
-document.getElementById('pa-ads-bookingModal').addEventListener('click',function(e){if(e.target===this)closePAAdsBookingModal()});
+/* Backdrop tap no longer closes the booking popup (9 Dec 2026): stray taps were wiping half-filled forms. Close via X or Esc. */
 
 window.openPAAdsExcuseImg=function(el){
   const img=el.querySelector('img');
