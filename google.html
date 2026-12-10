@@ -321,6 +321,17 @@ body{background:var(--white);color:var(--text);font-family:'Inter',sans-serif;fo
 </head>
 <body>
 
+<style>
+/* Hero refresh (Dec 2026, Callum): top bar shows after the hero, clearer headline */
+.top-bar{transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease}
+.top-bar.is-visible{transform:none;opacity:1;pointer-events:auto}
+.hero{padding-top:48px}
+.hero h1{font-size:clamp(26px,3.4vw,42px);width:min(1000px,calc(100vw - 40px));margin-left:calc(50% - min(500px,50vw - 20px));margin-right:0}
+.hero__sub{font-style:italic;font-weight:500;font-size:22px;line-height:1.35;color:rgba(255,255,255,.85)}
+.problem .problem__sub{font-style:italic;font-weight:700}
+@media(max-width:768px){.hero{padding-top:36px}.hero h1{font-size:clamp(22px,6.2vw,32px);width:auto;margin-left:0}.hero__sub{font-size:18px}}
+@media(max-width:480px){.hero__badge{letter-spacing:.08em;white-space:nowrap;padding:8px 18px}.hero{padding-top:28px}.hero h1{font-size:clamp(21px,6.4vw,27px)}}
+</style>
 <!-- STICKY TOP BAR -->
 <div class="top-bar">
   <span class="top-bar__text"><span class="top-bar__dot"></span> Limited Spots Available</span>
@@ -338,17 +349,17 @@ body{background:var(--white);color:var(--text);font-family:'Inter',sans-serif;fo
     <div data-reveal>
       <div class="hero__badge">
         <img src="https://physiqueacademy.com/imager/uploads/974/3-profiles_ab41f875162db91244b563cc56973bbf.png" alt="Members" style="height:28px;border-radius:50px">
-        Join Over 5,000 Men Who Took Action
+        Over 5,500 Transformations
       </div>
     </div>
-    <h1 data-reveal><span style="white-space:nowrap">The Man You Are On The Inside</span> <br><em style="white-space:nowrap">Deserves To Show On The Outside.</em></h1>
-    <p class="hero__sub" data-reveal>Getting in great shape doesn't have to be a full time job. The men's lives we have transformed are busy with jobs, families, and every reason not to start, just like you.</p>
+    <h1 data-reveal>The <em>proven system</em> men aged 30+ have used to <em>lose 20-60 lb</em> of fat, <em>build lean muscle</em> and feel confident shirtless again in 90-180 days</h1>
+    <p class="hero__sub" data-reveal>Without living in the gym or starving&nbsp;themselves</p>
     <div class="video-wrap" data-reveal>
       <script src="https://fast.wistia.com/embed/zqykcwwyzs.js" async type="module"></script>
       <style>wistia-player[media-id='zqykcwwyzs']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/zqykcwwyzs/swatch');display:block;filter:blur(5px);padding-top:56.25%}</style>
       <wistia-player media-id="zqykcwwyzs" aspect="1.7777777777777777"></wistia-player>
     </div>
-    <a href="javascript:void(0);" onclick="openBookingModal()" class="hero__cta" data-reveal>BOOK YOUR FREE CONSULTATION CALL</a>
+    <a href="javascript:void(0);" onclick="openBookingModal()" class="hero__cta" data-reveal>CLICK HERE TO APPLY</a>
   </div>
 </section>
 
@@ -356,8 +367,8 @@ body{background:var(--white);color:var(--text);font-family:'Inter',sans-serif;fo
 <!-- PROBLEM -->
 <section class="problem">
   <div class="container" data-reveal>
-    <h2>Hear It Directly From Men <em>Who Got Tired</em> <br><em>Of Waiting And Did Something About It</em></h2>
-    <p>Busy schedules. Demanding jobs. Young kids. Every reason not to start. They did it anyway.</p>
+    <h2>Real Transformations <em style="white-space:nowrap">From Real Men</em></h2>
+    <p class="problem__sub">With busy schedules. Demanding jobs. Young kids. Every reason not to start.</p>
   </div>
   <div class="testi-scroll" data-reveal>
     <div class="testi-card"><div class="testi-card__thumb"><script src="https://fast.wistia.com/embed/v6wrydquwp.js" async type="module"></script><style>wistia-player[media-id='v6wrydquwp']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/v6wrydquwp/swatch');display:block;filter:blur(5px);padding-top:177.78%}</style><wistia-player media-id="v6wrydquwp" aspect="0.5625"></wistia-player></div><div class="testi-card__body"><div class="testi-card__name">Ross G</div><div class="testi-card__result">Coach Dylan</div></div></div>
@@ -647,6 +658,8 @@ document.addEventListener('keydown',e=>{
     go(0);
   });
 })();
+/* Top bar appears once the visitor scrolls past the hero (Dec 2026) */
+(function(){var bar=document.querySelector('.top-bar'),hero=document.querySelector('.hero');if(!bar||!hero)return;function u(){bar.classList.toggle('is-visible',hero.getBoundingClientRect().bottom<60)}window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u()})();
 </script>
 </body>
 </html>
